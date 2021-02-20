@@ -1,1 +1,0 @@
-The diagram below details the docker.
