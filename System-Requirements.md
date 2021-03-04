@@ -13,12 +13,16 @@ The functional features of the system are:
 10. Require sign in to Grafana dashboard
 
 ## Non-functional Features
+
+The non-functional features are:
 1. Simulate thermocouples
 2. Have a test harness
 3. Alerts for changes in power/temperature/no connection
 
 
 ## Use Cases 
+
+The use cases for the system:
 1. View all stored data readings for individual antenna
 2. Monitor power readings for all antennas on site
 3. View alerts
