@@ -8,8 +8,8 @@ The developers guide intends to explain the design and development of the temper
 
 Location Row Wire Frame
 
-[Location Row](https://github.com/mattdear/temperature_transmitter/blob/docs/Wireframes/Location-row-wireframe.png) 
+![Location Row](https://github.com/mattdear/temperature_transmitter/blob/docs/Wireframes/Location-row-wireframe.png) 
 
 Map Row Wire Frame
 
-[Map Row](https://github.com/mattdear/temperature_transmitter/blob/docs/Wireframes/Map-row-wireframe.png)
+![Map Row](https://github.com/mattdear/temperature_transmitter/blob/docs/Wireframes/Map-row-wireframe.png)
