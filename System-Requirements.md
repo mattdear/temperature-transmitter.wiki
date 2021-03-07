@@ -27,7 +27,11 @@ The use cases for the system:
 
 ![Individual Antenna](https://github.com/mattdear/temperature_transmitter/blob/docs/Use%20Cases/use_case_1_individual_antenna_data.png)
 
+
 2. Monitor power readings for all antennas on site
+![Readings](https://github.com/mattdear/temperature_transmitter/blob/docs/Use%20Cases/use_case_2_readings_for_site.png)
+
+
 3. View alerts
 4. Acknowledge alerts
 5. login to all systems
