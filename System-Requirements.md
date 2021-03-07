@@ -24,6 +24,7 @@ The non-functional features are:
 
 The use cases for the system:
 1. View all stored data readings for individual antenna
+![Individual Antenna](https://github.com/mattdear/temperature_transmitter/blob/docs/Use%20Cases/use_case_1_individual_antenna_data.png)
 2. Monitor power readings for all antennas on site
 3. View alerts
 4. Acknowledge alerts
