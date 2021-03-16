@@ -1,23 +1,29 @@
 ## Functional Features
 
 The functional features of the system are:
-1. Gather thermocouple readings from sensors
-2. Gather flow-rate reading from the flow-rate sensors
-3. Transmit sensor readings
-4. Store thermocouple readings
-5. Store flow-rate readings
-6. Calculate the power from stored sensor data
-7. Visualisation of power output for each antenna
-8. Have secure logon for raspberry pi’s
-9. Have a secure login system to database
-10. Require sign in to Grafana dashboard
+1.	Gather thermocouple readings from sensors
+2.	Gather flow-rate reading from the flow-rate sensors
+3.	Power should be calculated from the sensor data
+4.	On-site hardware should be able to be individually calibrated
+5.	On-site hardware should be secure
+6.	On-site hardware should transmit sensor readings/calculations securely
+7.	Sensor readings should be stored securely
+8.	A remote user should be able to view stored sensor readings for each transmitter
+9.	The visualisation software should be secured against unauthorised access
+10.	Thermocouples should be able to withstand temperatures of up to 100˚C.
+11.	Thermocouples should have a differential accuracy of 0.05˚C.
+12.	Hardware should cost no-more than £200 per test load.
+
 
 ## Non-functional Features
 
 The non-functional features are:
-1. Simulate thermocouples
-2. Have a test harness
-3. Alerts for changes in power/temperature/no connection
+1.	Visualise the sensor readings for each transmitter
+2.	Display historical sensor data for each transmitter
+3.	Thermocouples should be able to be simulated for testing purposes.
+4.	There should be a test harness
+5.	The system should detect and raise alerts for anomalies in power/temperature readings, including response timeouts.
+
 
 
 ## Use Cases 
