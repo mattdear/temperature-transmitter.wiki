@@ -1,6 +1,6 @@
 This diagram shows an overview of the proposed system.
 
-![Architecture Diagram](architecture_diagram.png)
+![Architecture Diagram](https://github.com/mattdear/temperature_transmitter/blob/docs/Architecture%20Diagram/architecture_diagram.png)
 
 The on-site hardware includes Raspberry Pis that periodically transmit sensor readings from the attached thermocouples and flow sensors to a shared message broker.
 
