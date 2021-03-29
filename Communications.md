@@ -12,16 +12,19 @@ The internal client is a Node-RED instance that processes all MQTT sent to the b
 The *Broker* node subscribes to `Arqiva/#` - the highest level topic - so that it receives messages from all transmitters. These messages contain JSON objects with measurements and timestamps from the sensors on each Raspberry Pi. 
 
 The *Parse JSON* node extracts information from each JSON object and the path it was sent from and formats readings for each transmitter into an array of two JSON objects. This is the format required by InfluxDB to **separate data** from **metadata**.
-```json
+```
 [
-    "fields" : {
+    // fields
+    {
         "tempIn" : ...,
-		"tempOut" : ...,
-		...
+	"tempOut" : ...,
+	...
     },
-    "tags" : {
+
+    // tags
+    {
         "site" : ...,
-		"antenna" : ...
+	"antenna" : ...
     }
 ]
 ```
