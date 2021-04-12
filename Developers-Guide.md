@@ -1,13 +1,40 @@
 # Contents
-[1. Deployment](#deployment)
+1. [System](#system)
+2. [Initial Planning](#initial-planning)
+3. [Set-up](#set-up)
+4. [Active Deployment](#active-deployment)
+5. [Containers](#containers)
+    * [Raspberry Pi 1](#raspberry-pi-1---raspberry-pi-simulation--configuration)
+    * [Raspberry Pi 2](#raspberry-pi-2---dummy-data-transmitter)
+    * [MQTT Broker UI](#mqtt-broker-ui)
+    * [MQTT Client](#mqtt-client)
+    * [Database](#database)
+    * [Dashboard](#dashboard)
+6. [Testing](#testing)
+7. [Further Work](#further-work)
 
-[2. Connecting to the Broker](#connecting-to-the-broker)
+---
 
 # System
 The system is comprised of 6 services running on a bridged network.
 An example of the running system can be found [here](#active-deployment).
 
-![Docker Diagram](https://github.com/mattdear/temperature_transmitter/blob/docs/Docker%20Diagram/Docker%20Diagram.png)
+* Architecture Diagram
+* Proposed Solution
+* Message Diagram
+* Message Hierarchy
+
+---
+
+# Initial Planning
+* Designed from customer brief
+* PID
+* Use Cases
+* Requirements
+* Scrum
+* Team
+
+---
 
 # Set-up
 ## Step 1. Environment
@@ -36,21 +63,27 @@ Navigate to `[hosted_location]:3000` in a browser and configure the Grafana dash
 
 ### Dashboards
 
+---
+
 # Active Deployment
 Currently, a deployment of the system is live on **solent-devops1.uksouth.cloudapp.azure.com** as a demonstration. Each service of this deployment uses the [default credentials]() and is unsecured. The services can be viewed through the following ports:
 
-| Service | Technology | URL |
-| --- | --- |
-| Raspberry Pi simulation | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:4000/ |
-| Raspberry Pi configuration interface | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:4000/ui/ |
-| Dummy data transmitter | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:4001/ |
-| MQTT Broker | ActiveMQ | http://solent-devops1.uksouth.cloudapp.azure.com:8161/ |
-| Client | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:1880/ |
-| Database | InfluxDB | http://solent-devops1.uksouth.cloudapp.azure.com:5000/ |
-| Dashboard | Grafana | http://solent-devops1.uksouth.cloudapp.azure.com:3000/ |
+Service | Technology | URL
+--- | --- | ---
+Raspberry Pi simulation | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:4000/
+Raspberry Pi configuration interface | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:4000/ui/
+Dummy data transmitter | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:4001/
+MQTT Broker | ActiveMQ | http://solent-devops1.uksouth.cloudapp.azure.com:8161/
+Client | Node-RED | http://solent-devops1.uksouth.cloudapp.azure.com:1880/
+Database | InfluxDB | http://solent-devops1.uksouth.cloudapp.azure.com:5000/
+Dashboard | Grafana | http://solent-devops1.uksouth.cloudapp.azure.com:3000/
 
+---
 
 # Containers
+
+![Docker Diagram](https://github.com/mattdear/temperature_transmitter/blob/docs/Docker%20Diagram/Docker%20Diagram.png)
+
 ## Raspberry Pi 1 - Raspberry Pi Simulation / Configuration
 *Port: 4000*
 ### Description
@@ -96,6 +129,8 @@ This container is automatically deployed with its flow and does not require manu
 ### Modification
 The dummy data content can be modified in the `For Each Site` and `Create JSON` nodes. Optionally, the entire container can also be independently shut-down if the dummy data is not desired for deployment.
 
+
+
 ## MQTT Broker UI
 *Port: 8161*
 ### Description
@@ -107,6 +142,37 @@ The dummy data content can be modified in the `For Each Site` and `Create JSON` 
 The broker does not require configuration.
 
 ### Message Contents
+
+The transmitter/site/region information will be included in the path of the MQTT message
+{
+	// Timestamp of when the reading was taken
+	"Timestamp" : "2021-06-01T12:45:00.000Z"
+	
+	// Voltage differential, calibration coefficents for the thermocouple, and the
+	// calculated temperature before the test load
+	"Volt1" : ""
+	"Coef1A" : ""
+	"Coef1B" : ""
+	"Temp1" : ""
+
+	// Voltage differential, calibration coefficents for the thermocouple, and the
+	// calculated temperature after the test load
+	"Volt2" : ""
+	"Coef2A" : ""
+	"Coef2B" : ""
+	"Temp2" : ""
+	
+	// The flow rate when the readings were taken
+	"Flow" : ""
+	
+	// The final calculated power applied to the test load
+	"Power" : ""
+}
+
+An example message that will be sent to the influxDB from the Raspberry Pi from the site.
+
+The site and transmitter name can be configured on the Raspberry Pi which will change the message topic accordingly.
+
 
 ### Connecting to the Broker
 Should you wish to manually send messages to the broker it can be accessed in two ways.
@@ -144,6 +210,32 @@ The Grafana dashboards are responsive and dynamic, and have been tested on mobil
 
 ### Set-up
 
+#### Adding a data source
+1. Navigate to the data sources page and select the “Add data sources” button
+2. Select influxDB
+3. Fill in the InfluxDB Details to match the below screenshots.
+
+#### Importing JSON dashboards
+
+1. The JSON files for each dashboard are stored within the Grafana-setup folder, in the same location as the docker-compose file.
+2. On the manage dashboards page navigate to the import button
+3. When on the import page select upload JSON file
+4. Give your dashboard a Name (associated with the site) and select the data source, then select import.
+
+#### Further Information
+Further information on working with Grafana can be found in the [offical Grafana documentation](https://grafana.com/docs/).
 
 ### Wireframes
-Inital wireframe designs for the dashboards can be found [here](https://github.com/mattdear/temperature_transmitter/wiki/Wireframes).
+Inital wireframe designs for the provided dashboards can be found [here](https://github.com/mattdear/temperature_transmitter/wiki/Wireframes).
+
+---
+
+# Testing
+* Test Plan
+
+---
+
+# Further Work
+## Security
+- HTTPS
+- TLS
