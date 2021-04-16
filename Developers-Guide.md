@@ -19,10 +19,11 @@
 The system is comprised of 6 services running on a bridged network.
 An example of the running system can be found [here](#active-deployment).
 
-* Architecture Diagram
-* Proposed Solution
-* Message Diagram
-* Message Hierarchy
+![Diagram of proposed system](https://github.com/mattdear/temperature_transmitter/blob/docs/Proposed%20Solution/proposed_solution.png)
+This architecture of the system is further explained [here](https://github.com/mattdear/temperature_transmitter/wiki/Architecture-Diagram).
+
+Data is gathered from on-site sensors and sent through the system.
+![Diagram of the messages used throughout the system](https://github.com/mattdear/temperature_transmitter/blob/docs/Message%20Diagram/Message%20Diagram.png?raw=true)
 
 ---
 
@@ -97,7 +98,6 @@ This Node-RED container is automatically deployed with the flow  [Remote_Site_Fl
 
 The user interface created by this instance is accessed through `[hosted_location]:4000/ui/`.
 
-
 ## Raspberry Pi 2 - Dummy Data Transmitter
 *Port: 4001*
 ### Description
@@ -117,26 +117,19 @@ The create JSON function node which generates some random values for the dummy d
 
 The MQTT out node which sends a message to the mqtt broker and uses the topic from the msg topic set in figure 6.
 
-
-
-
-
-
-
 ### Configuration
 This container is automatically deployed with its flow and does not require manual configuration.
 
 ### Modification
 The dummy data content can be modified in the `For Each Site` and `Create JSON` nodes. Optionally, the entire container can also be independently shut-down if the dummy data is not desired for deployment.
 
-
-
 ## MQTT Broker UI
 *Port: 8161*
 ### Description
 - ActiveMQ
 - Automatic topics
-- Defualt credentials
+- Default credentials
+- Message Hierarchy
 
 ### Configuration
 The broker does not require configuration.
@@ -236,6 +229,21 @@ Inital wireframe designs for the provided dashboards can be found [here](https:/
 ---
 
 # Further Work
+With the groundwork of the system finalised, the two key areas for improvement are the selection and installation of the on-site hardware, and securely hosting the developed infrastructure.
+
+## Hardware
+Considerations were made regarding the type of on-site hardware to be implemented, however no specifics have been decided.
+Hardware|Possible Options
+---|---
+Controller|Raspberry Pi
+Temperature Sensors|Thermistors
+Flow Rate Sensor|-
+
 ## Security
-- HTTPS
-- TLS
+Securing the system depends on the environment in which it is deployed. Currently, each container is secured behind credentials. For these containers to be deployed behind HTTPS, a reverse proxy server such as Apache or NGINX must be used.
+The Node-RED instances and ActiveMQ can also be configured to use TLS encryption for securing the MQTT messages.
+
+## Other Improvements
+Additional areas for improvement are:
+- Generating Dashboards dynamically on Grafana
+- Creating a Test Harness to automate the Test Plan
