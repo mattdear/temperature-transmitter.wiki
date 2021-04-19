@@ -1,55 +1,48 @@
 # Contents
 1. [System](#system)
-2. [Initial Planning](#initial-planning)
-3. [Set-up](#set-up)
-4. [Active Deployment](#active-deployment)
-5. [Containers](#containers)
+2. [Set-up](#set-up)
+3. [Active Deployment](#active-deployment)
+4. [Containers](#containers)
     * [Raspberry Pi 1](#raspberry-pi-1---raspberry-pi-simulation--configuration)
     * [Raspberry Pi 2](#raspberry-pi-2---dummy-data-transmitter)
     * [MQTT Broker UI](#mqtt-broker-ui)
     * [MQTT Client](#mqtt-client)
     * [Database](#database)
     * [Dashboard](#dashboard)
-6. [Testing](#testing)
-7. [Further Work](#further-work)
+5. [Testing](#testing)
+6. [Further Work](#further-work)
 
 ---
 
 # System
-The system is comprised of 6 services running on a bridged network.
+The Temperature Transmitter system is designed to monitor the power output of VHF transmitters by measuring the temperature difference of a test load of water after the transmitter power redirected to it. The system is designed to use two thermistors and a flow-rate monitor attached to a Raspberry Pi or similar device to collect the required readings and periodically transmit them to a hosted database for storage and monitoring.
+
 An example of the running system can be found [here](#active-deployment).
 
-![Diagram of proposed system](https://github.com/mattdear/temperature_transmitter/blob/docs/Proposed%20Solution/proposed_solution.png)
-This architecture of the system is further explained [here](https://github.com/mattdear/temperature_transmitter/wiki/Architecture-Diagram).
+![Diagram of proposed system](https://github.com/mattdear/temperature_transmitter/blob/docs/Proposed%20Solution/proposed_solution.png)  
 
-Data is gathered from on-site sensors and sent through the system.
-![Diagram of the messages used throughout the system](https://github.com/mattdear/temperature_transmitter/blob/docs/Message%20Diagram/Message%20Diagram.png?raw=true)
+Data is gathered from on-site sensors and collated into a packet that is sent through the system.
+![Diagram of the messages used throughout the system](https://github.com/mattdear/temperature_transmitter/blob/docs/Message%20Diagram/Message%20Diagram.png?raw=true)  
 
----
-
-# Initial Planning
-* Designed from customer brief
-* PID
-* Use Cases
-* Requirements
-* Scrum
-* Team
+The architecture of this system is further explained [here](https://github.com/mattdear/temperature_transmitter/wiki/Architecture-Diagram).
 
 ---
 
 # Set-up
 ## Step 1. Environment
-The system has been designed and tested on Windows 10 and Ubuntu Linux. It is provided as several Dockerfiles and related configuration files and a Docker-Compose script that runs all the containers together on a bridged network.
 ### Install Requirements
 - Docker
 - Docker Compose
 
+### Operating System
+It is recommended to run the main infrastructure of the system in Windows 10 or Ubuntu Linux and the onsite container ([Raspberry Pi 1](#raspberry-pi-1---raspberry-pi-simulation--configuration)) on Raspberry Pi OS.
+
 ## Step 2. Download
-Download the latest version of the project from the [main branch](https://github.com/mattdear/temperature_transmitter).
+Download or clone the latest version of the project from the [main branch](https://github.com/mattdear/temperature_transmitter).
 
 ## Step 3.  Docker Compose
 Navigate to the downloaded `transmission_strength_monitoring_system` directory and run `docker-compose up` in a CLI.
-The [Inital Deployment Docker Compose script](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/docker-compose.yml) can be run in any environment with Docker and Docker Compose installed. This script creates six [containers](#containers) - **raspberrypi_1**, **raspberrypi_2**, **mqttclient**, **broker**, **database**, and **dashboard** - one for each of the services comprising the system. Some of these containers require further set-up once deployed.
+The [Inital Deployment Docker Compose script](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/docker-compose.yml) creates six [containers](#containers) - **raspberrypi_1**, **raspberrypi_2**, **mqttclient**, **broker**, **database**, and **dashboard** - one for each of the services comprising the system. Some of these containers require further set-up once deployed. 
 
 ## Step 4. Configure Simulated Raspberry Pi
 Once the containers have been deployed, navigate to `[hosted_location]:4000` in a browser to configure the simulated Raspberry Pi.
@@ -83,39 +76,25 @@ Dashboard | Grafana | http://solent-devops1.uksouth.cloudapp.azure.com:3000/
 
 # Containers
 
+The system is comprised of 6 services running on a bridged network.
+
 ![Docker Diagram](https://github.com/mattdear/temperature_transmitter/blob/docs/Docker%20Diagram/Docker%20Diagram.png)
 
 ## Raspberry Pi 1 - Raspberry Pi Simulation / Configuration
 *Port: 4000*
 ### Description
-This Node-RED container is automatically deployed with the flow  [Remote_Site_Flows_Raspberry_Pi_1.json](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/raspberrypi_1/Remote_Site_Flows_Raspberry_Pi_1.json "Remote_Site_Flows_Raspberry_Pi_1.json").
+This Node-RED container serves as an on-site controller for configuring physical sensors and transmitting their readings through a user interface. This interface is accessed through `[hosted_location]:4000/ui/`.
 
-- UI
-- URL
-- Init node
-- Loops every X minutes
-- Global variables
+The flow for this container deploys automatically if run through the docker-compose script.
 
-The user interface created by this instance is accessed through `[hosted_location]:4000/ui/`.
+More information about the flow and the interface can be found [here](https://github.com/mattdear/temperature_transmitter/wiki/Back-End#remote-site-flow).
 
 ## Raspberry Pi 2 - Dummy Data Transmitter
 *Port: 4001*
 ### Description
-This Node-RED container simulates messages from multiple sites and transmitters by looping over a pre-defined dictionary of sites and outputting MQTT messages containing randomised dummy data.
+This Node-RED container simulates messages from multiple sites and transmitters by looping over a pre-defined dictionary of sites and outputting MQTT messages containing randomised dummy data for testing purposes.
 
-This is the Node-RED flow used to generate and send the dummy data to the MQTT broker.
-
-Figure 2 shows the For Each Site function node. This node returns an array of sites in the JSON format.
-
-Figure 3 shows an array loop which iterates through the array in figure 2 for each object and calls the For Each Antenna function node.
-
-The For Each Transmitter function node which takes the JSON site object from loop 1 and creates an array of the transmitters from that site.
-
-Another array loop iterates over the transmitters in the given JSON site object and calls the Create JSON function node for each antenna.
-
-The create JSON function node which generates some random values for the dummy data and takes the site name and antenna from the msg received. Then a JSON object is created for the site antenna. The msg topic is then set to reflect the site and antenna e.g Arqiva/Sandale/Antenna1.
-
-The MQTT out node which sends a message to the mqtt broker and uses the topic from the msg topic set in figure 6.
+For more information about the design of this flow, see [here](https://github.com/mattdear/temperature_transmitter/wiki/Back-End#dummy-data-flow).
 
 ### Configuration
 This container is automatically deployed with its flow and does not require manual configuration.
