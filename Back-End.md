@@ -1,5 +1,5 @@
 # Remote Site Flow
-The remote site flow is a Node-RED flow [available here](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/raspberrypi_1/Remote_Site_Flows_Raspberry_Pi_1.json "Remote_Site_Flows_Raspberry_Pi_1.json") that creates a [user interface](#remote-site-ui) for configuring simulated thermistors and transmitting their readings. Node-RED packages are available for reading in data from physical sensors which could be integrated with this flow to transmit actual readings.  
+The remote site flow is a Node-RED flow ([available here](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/raspberrypi_1/Remote_Site_Flows_Raspberry_Pi_1.json "Remote_Site_Flows_Raspberry_Pi_1.json")) that creates a [user interface](#remote-site-ui) for configuring simulated thermistors and transmitting their readings. Node-RED packages are available for reading in data from physical sensors which could be integrated with this flow to transmit actual readings.  
 
 ![The remote site Node-RED flow](images/back_end/remote_site_flow/figure1.png)
 
