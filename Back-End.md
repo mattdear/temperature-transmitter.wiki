@@ -1,7 +1,7 @@
 # Remote Site Flow
 The remote site flow is a Node-RED flow ([available here](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/raspberrypi_1/Remote_Site_Flows_Raspberry_Pi_1.json "Remote_Site_Flows_Raspberry_Pi_1.json")) that creates a [user interface](#remote-site-ui) for configuring simulated thermistors and transmitting their readings. Node-RED packages are available for reading in data from physical sensors which could be integrated with this flow to transmit actual readings.  
 
-![The remote site Node-RED flow](images/back_end/remote_site_flow/figure1.png)
+![The remote site Node-RED flow](/mattdear/temperature_transmitter/wiki/images/back_end/remote_site_flow/figure1.png)
 
 _The remote site Node-RED flow_
 
@@ -63,7 +63,7 @@ This function is connected to each of the UI inputs and UI display elements. Thi
 
 ---
 
-![The UI output nodes](images/back_end/remote_site_flow/figure2.png)
+![The UI output nodes](/mattdear/temperature_transmitter/wiki/images/back_end/remote_site_flow/figure2.png)
 
 _The UI output nodes_
 
@@ -102,7 +102,7 @@ This function node takes all the global variables and creates a JSON message usi
 
 ## Remote Site UI
 
-![The remote site user interface](images/back_end/ui/figure1.png)
+![The remote site user interface](/mattdear/temperature_transmitter/wiki/images/back_end/ui/figure1.png)
 
 _The remote site user interface_
 
@@ -111,7 +111,7 @@ The is a preview of the user interface that is created by the remote site flow. 
 # Dummy Data Flow
 This is the Node-RED flow used to send dummy data to the MQTT broker to populate the database for testing and development purposes.
 
-![The dummy data Node-RED flow](images/back_end/dummy_data_flow/figure1.png)
+![The dummy data Node-RED flow](/mattdear/temperature_transmitter/wiki/images/back_end/dummy_data_flow/figure1.png)
 
 _The dummy data Node-RED flow_
 
@@ -145,7 +145,7 @@ This node returns a hardcoded array of sites in the JSON format.
 
 ---
 
-![Array loop 1](images/back_end/dummy_data_flow/figure2.png)
+![Array loop 1](/mattdear/temperature_transmitter/wiki/images/back_end/dummy_data_flow/figure2.png)
 
 _Array loop 1_
 
@@ -226,7 +226,7 @@ The create JSON function node generates some random values for the dummy data an
 
 ---
 
-![The MQTT out node](images/back_end/dummy_data_flow/figure4.png)
+![The MQTT out node](/mattdear/temperature_transmitter/wiki/images/back_end/dummy_data_flow/figure4.png)
 
 _The `MQTT Out` node_
 
