@@ -105,6 +105,7 @@ The dummy data content can be modified in the `For Each Site` and `Create JSON` 
 ## MQTT Broker UI
 *Port: 8161*
 ### Description
+This container runs an ActiveMQ broker for managing the MQTT messages. Topics are generated automatically  The site and transmitter name can be configured on the Raspberry Pi which will change the message topic accordingly.
 - ActiveMQ
 - Automatic topics
 - Default credentials
@@ -113,37 +114,7 @@ The dummy data content can be modified in the `For Each Site` and `Create JSON` 
 ### Configuration
 The broker does not require configuration.
 
-### Message Contents
 
-The transmitter/site/region information will be included in the path of the MQTT message
-{
-	// Timestamp of when the reading was taken
-	"Timestamp" : "2021-06-01T12:45:00.000Z"
-	
-	// Voltage differential, calibration coefficents for the thermocouple, and the
-	// calculated temperature before the test load
-	"Volt1" : ""
-	"Coef1A" : ""
-	"Coef1B" : ""
-	"Temp1" : ""
-
-	// Voltage differential, calibration coefficents for the thermocouple, and the
-	// calculated temperature after the test load
-	"Volt2" : ""
-	"Coef2A" : ""
-	"Coef2B" : ""
-	"Temp2" : ""
-	
-	// The flow rate when the readings were taken
-	"Flow" : ""
-	
-	// The final calculated power applied to the test load
-	"Power" : ""
-}
-
-An example message that will be sent to the influxDB from the Raspberry Pi from the site.
-
-The site and transmitter name can be configured on the Raspberry Pi which will change the message topic accordingly.
 
 
 ### Connecting to the Broker
@@ -178,27 +149,6 @@ If latitude and longitude values are contained in the message, a geohash string 
 ### Description
 A container running a Grafana instance.
 Grafana is a dashboard provider which is used display the collected data in a user-friendly site.
-The Grafana dashboards are responsive and dynamic, and have been tested on mobile and desktop devices.
-
-### Set-up
-
-#### Adding a data source
-1. Navigate to the data sources page and select the “Add data sources” button
-2. Select influxDB
-3. Fill in the InfluxDB Details to match the below screenshots.
-
-#### Importing JSON dashboards
-
-1. The JSON files for each dashboard are stored within the Grafana-setup folder, in the same location as the docker-compose file.
-2. On the manage dashboards page navigate to the import button
-3. When on the import page select upload JSON file
-4. Give your dashboard a Name (associated with the site) and select the data source, then select import.
-
-#### Further Information
-Further information on working with Grafana can be found in the [offical Grafana documentation](https://grafana.com/docs/).
-
-### Wireframes
-Inital wireframe designs for the provided dashboards can be found [here](https://github.com/mattdear/temperature_transmitter/wiki/Wireframes).
 
 ---
 
