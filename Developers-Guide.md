@@ -35,7 +35,7 @@ The architecture of this system is further explained [here](https://github.com/m
 - Docker Compose
 
 ### Operating System
-It is recommended to run the main infrastructure of the system in Windows 10 or Ubuntu Linux and the onsite container ([Raspberry Pi 1](#raspberry-pi-1---raspberry-pi-simulation--configuration)) on Raspberry Pi OS.
+It is recommended to run the main infrastructure of the system in Windows 10 or Ubuntu Linux and the onsite container ([Raspberry Pi 1](#raspberry-pi-1---raspberry-pi-simulation--configuration)) on Ubuntu Core 20.
 
 ## Step 2. Download
 Download or clone the latest version of the project from the [main branch](https://github.com/mattdear/temperature_transmitter).
