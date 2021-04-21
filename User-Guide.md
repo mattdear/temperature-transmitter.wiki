@@ -47,21 +47,21 @@ With the site now configured it will begin to read the data from the sensors and
 
 # Grafana Information
 ## Power Levels
-Here you can see the Power Levels of all the sites
+Here you can see the Power Levels of all the sites.  
 ![Power Levels](images/user_guide/grafana-2.png)
 
 ## Alerts
-If any of the sites are recording a power level which is too high the alert will be displayed here.
+If any of the sites are recording a power level which is too high the alert will be displayed here.  
 ![Power Levels](images/user_guide/grafana-3.png)
 
 ## Map
-A map overview can be seen of all the sites, when hovering you will see the site code and most recent power level.
+A map overview can be seen of all the sites, when hovering you will see the site code and most recent power level.  
 ![Power Levels](images/user_guide/grafana-4.png)
 
 ## Site Information
-A link to other site can be found here, which will lead to a page with more details on the site and respective transmitters.
+A link to other site can be found here, which will lead to a page with more details on the site and respective transmitters.  
 ![Power Levels](images/user_guide/grafana-5.png)
 
 ## Individual Site Information
-Here you can see an example of the site information including the power level history and the current power level along with the current temperature out.
+Here you can see an example of the site information including the power level history and the current power level along with the current temperature out.  
 ![Power Levels](images/user_guide/grafana-6.png)
