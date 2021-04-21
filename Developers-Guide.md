@@ -21,34 +21,72 @@ An example of the running system can be found [here](#active-deployment).
 
 ![Diagram of proposed system](https://github.com/mattdear/temperature_transmitter/blob/docs/Proposed%20Solution/proposed_solution.png)  
 
-Data is gathered from on-site sensors and collated into a packet that is sent through the system.
+Data is gathered from sensors connected to the on-site Raspberry Pi and collated into a packet that is transmitted through the system and into the database. Once in the database, a record of the readings can be displayed in Grafana dashboards.
+
 ![Diagram of the messages used throughout the system](https://github.com/mattdear/temperature_transmitter/blob/docs/Message%20Diagram/Message%20Diagram.png?raw=true)  
 
-The architecture of this system is further explained [here](https://github.com/mattdear/temperature_transmitter/wiki/Architecture-Diagram).
+The infrastructure of this system can be deployed through a provided [Docker Compose file](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/docker-compose.yml). The architecture of the system is further explained [here](https://github.com/mattdear/temperature_transmitter/wiki/Architecture-Diagram).
 
 ---
 
 # Set-up
+## Infrastructure and Data Transmitters
+The underlying infrastructure of the system includes the [MQTT broker](#mqtt-broker-ui), the [database](#database), the [client](#mqtt-client), and the [user-facing dashboards](#dashboard). Each of these components exist as Docker containers that can be deployed through a [Docker Compose file](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/docker-compose.yml). A [simulation of on-site hardware](#raspberry-pi-1---raspberry-pi-simulation--configuration) and a [dummy data generator](#raspberry-pi-2---dummy-data-transmitter) are also included in this file, but can be omitted if desired.
+
+Below are instructions for the deployment of this infrastructure. For information on the set-up of the on-site hardware instead, see [here](https://github.com/mattdear/temperature_transmitter/wiki/User-Guide#set-up).
+
 ## Step 1. Environment
-### Install Requirements
+Set up a suitable environment for hosting the required infrastructure, this can be cloud-based or on a local machine. It is recommended to run the main infrastructure of the system in Windows 10 or Ubuntu Linux.
+
+### Requirements
 - Docker
 - Docker Compose
 
-### Operating System
-It is recommended to run the main infrastructure of the system in Windows 10 or Ubuntu Linux and the onsite container ([Raspberry Pi 1](#raspberry-pi-1---raspberry-pi-simulation--configuration)) on Ubuntu Core 20.
+### Ports
+In a production environment, the following ports should be open to receive traffic.
+Port|Purpose
+---|---
+1883|To receive MQTT messages from non-local devices (the on-site sensors)
+3000|To allow users to access the Grafana dashboard
+5000|To access InfluxDB UI and obtain security tokens during set-up
+8883|To receive TLS secured MQTT messages if using TLS
 
 ## Step 2. Download
 Download or clone the latest version of the project from the [main branch](https://github.com/mattdear/temperature_transmitter).
 
 ## Step 3.  Docker Compose
-Navigate to the downloaded `transmission_strength_monitoring_system` directory and run `docker-compose up` in a CLI.
-The [Inital Deployment Docker Compose script](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/docker-compose.yml) creates six [containers](#containers) - **raspberrypi_1**, **raspberrypi_2**, **mqttclient**, **broker**, **database**, and **dashboard** - one for each of the services comprising the system. Some of these containers require further set-up once deployed. 
+Navigate to the downloaded `transmission_strength_monitoring_system` directory and run `docker-compose up` in a CLI to run the [deployment script](https://github.com/mattdear/temperature_transmitter/blob/main/transmission_strength_monitoring_system/docker-compose.yml). Wait for the images to download and the containers to finish deploying.
 
-## Step 4. Configure Simulated Raspberry Pi
-Once the containers have been deployed, navigate to `[hosted_location]:4000` in a browser to configure the simulated Raspberry Pi.
+The deployment script creates six [containers](#containers) - **raspberrypi_1**, **raspberrypi_2**, **mqttclient**, **broker**, **database**, and **dashboard** - one for each of the services comprising the system.
 
-## Step 5. Configure InfluxDB Connection
-Navigate to `[hosted_location]:1880` in a browser and configure the InfluxDB connection.
+## Step 4. Configure the InfluxDB Connection
+When it has deployed, navigate to `[hosted_location]:5000` in a browser to access InfluxDB. Sign-in with the default credentials.
+
+![InfluxDB login](/images/dev_guide/influxdb-1.png)
+
+Go to `Data > Tokens` and either select the existing token, or generate a new one.
+
+![InfluxDB login](/images/dev_guide/influxdb-2.png)
+
+Copy the token to the clipboard.
+
+![InfluxDB login](/images/dev_guide/influxdb-3.png)
+
+Navigate to `[hosted_location]:1880` in a browser and sign in with the default credentials. Select the 'send to InfluxDB' node and edit the InfluxDB connection.
+
+![InfluxDB login](/images/dev_guide/influxdb-4.png)
+
+Paste the token into the empty field.
+
+![InfluxDB login](/images/dev_guide/influxdb-5.png)
+
+Save the changes and redeploy the flow.
+
+![InfluxDB login](/images/dev_guide/influxdb-6.png)
+
+## Step 5. Configure Simulated Raspberry Pi
+Navigate to `[hosted_location]:4000` in a browser to configure the simulated Raspberry Pi. Sign in with the default credentials.
+
 
 ## Step 6. Grafana Datasource and Dashboards
 Navigate to `[hosted_location]:3000` in a browser and configure the Grafana dashboards and datasource.
@@ -60,7 +98,7 @@ Navigate to `[hosted_location]:3000` in a browser and configure the Grafana dash
 ---
 
 # Active Deployment
-Currently, a deployment of the system is live on **solent-devops1.uksouth.cloudapp.azure.com** as a demonstration. Each service of this deployment uses the [default credentials]() and is unsecured. The services can be viewed through the following ports:
+Currently, a deployment of the system is live on **solent-devops1.uksouth.cloudapp.azure.com** as a demonstration. Each service of this deployment uses the default credentials and is unsecured. The services can be viewed through the following ports:
 
 Service | Technology | URL
 --- | --- | ---
