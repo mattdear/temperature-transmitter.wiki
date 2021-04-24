@@ -15,7 +15,7 @@
 ---
 
 # System
-The Temperature Transmitter system is designed to monitor the power output of VHF transmitters by measuring the temperature difference of a test load of water after the transmitter power redirected to it. The system is designed to use two thermistors and a flow-rate monitor attached to a Raspberry Pi or similar device to collect the required readings and periodically transmit them to a hosted database for storage and monitoring.
+The Temperature Transmitter system is designed to monitor the power output of VHF transmitters by measuring the temperature difference of a test load of water that has had the radio frequency energy sunk into it. The system is designed to use two thermistors and a flow-rate monitor attached to a Raspberry Pi or similar device to collect the required readings and periodically transmit them to a hosted database for storage and monitoring.
 
 An example of the running system can be found [here](#active-deployment).
 
@@ -36,7 +36,7 @@ The underlying infrastructure of the system includes the [MQTT broker](#mqtt-bro
 Below are instructions for the deployment of this infrastructure. For information on the set-up of the on-site hardware instead, see [here](https://github.com/mattdear/temperature_transmitter/wiki/User-Guide#set-up).
 
 ## Step 1. Environment
-Set up a suitable environment for hosting the required infrastructure, this can be cloud-based or on a local machine. It is recommended to run the main infrastructure of the system in Windows 10 or Ubuntu Linux.
+Set up a suitable environment for hosting the required infrastructure, this can be cloud-based or on a local machine. It is recommended to run the main infrastructure of the system on Windows 10 or Ubuntu Linux.
 
 ### Requirements
 - Docker
@@ -66,29 +66,37 @@ When it has deployed, navigate to `[hosted_location]:5000` in a browser to acces
 
 Go to `Data > Tokens` and either select the existing token, or generate a new one.
 
-![InfluxDB login](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-2.png)
+![InfluxDB Tokens section](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-2.png)
 
 Copy the token to the clipboard.
 
-![InfluxDB login](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-3.png)
+![InfluxDB Tokens window](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-3.png)
 
 Navigate to `[hosted_location]:1880` in a browser and sign in with the default credentials. Select the 'send to InfluxDB' node and edit the InfluxDB server connection.
 
-![InfluxDB login](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-4.png)
+![Editing the Node-RED InfluxDB node](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-4.png)
 
 Paste the token into the empty field.
 
-![InfluxDB login](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-5.png)
+![Token field on InfluxDB node](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-5.png)
 
 Save the changes and redeploy the flow.
 
-![InfluxDB login](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-6.png)
+![Deploy button in Node-RED](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/influxdb-6.png)
+
+The client is now set-up to forward all readings it receives to InfluxDB.
 
 ## Step 5. Configure Simulated Raspberry Pi
 Navigate to `[hosted_location]:4000/ui` in a browser to configure the simulated Raspberry Pi. Sign in with the default credentials.
-Enter the transmitter information in the Site Configuration box.
+Enter the desired transmitter information in the Site Configuration box.
 
 ![Pi simulator user interface](https://github.com/mattdear/temperature_transmitter/wiki/images/dev_guide/pi1_ui.png)
+
+This Node-RED instance is now set-up. It will periodically transmit the values shown in the UI to the database.
+
+### Optional
+If it has not been disabled, the [dummy data transmitter](#raspberry-pi-2---dummy-data-transmitter) will also populate the database with random data.
+Navigate to `[hosted_location]:4001` using the default credentials and disable the flow if this behaviour is not desired.
 
 ## Step 6. Grafana Datasource and Dashboards
 Navigate to `[hosted_location]:3000` in a browser to configure the Grafana dashboards and datasource. Full steps available [here](https://github.com/mattdear/temperature_transmitter/wiki/Front-End#set-up).
@@ -112,7 +120,7 @@ Dashboard | Grafana | http://solent-devops1.uksouth.cloudapp.azure.com:3000/
 
 # Containers
 
-The system is comprised of 6 services running on a bridged network.
+The system is comprised of 6 services designed to run on a bridged network.
 
 ![Docker Diagram](https://github.com/mattdear/temperature_transmitter/blob/docs/Docker%20Diagram/Docker%20Diagram.png)
 
@@ -121,7 +129,7 @@ The system is comprised of 6 services running on a bridged network.
 ### Description
 This Node-RED container serves as an on-site controller for configuring physical sensors and transmitting their readings through a user interface. This interface is accessed through `[hosted_location]:4000/ui/`.
 
-The flow for this container deploys automatically if run through the docker-compose script.
+The flow for this container deploys automatically if run through the Docker Compose script.
 
 More information about the flow and the interface can be found [here](https://github.com/mattdear/temperature_transmitter/wiki/Back-End#remote-site-flow).
 
@@ -132,64 +140,45 @@ This Node-RED container simulates messages from multiple sites and transmitters 
 
 For more information about the design of this flow, see [here](https://github.com/mattdear/temperature_transmitter/wiki/Back-End#dummy-data-flow).
 
-### Configuration
-This container is automatically deployed with its flow and does not require manual configuration.
-
-### Modification
-The dummy data content can be modified in the `For Each Site` and `Create JSON` nodes. Optionally, the entire container can also be independently shut-down if the dummy data is not desired for deployment.
-
 ## MQTT Broker UI
 *Port: 8161*
 ### Description
-This container runs an ActiveMQ broker for managing the MQTT messages. Topics are generated automatically  The site and transmitter name can be configured on the Raspberry Pi which will change the message topic accordingly.
-- ActiveMQ
-- Automatic topics
-- Default credentials
-- Message Hierarchy
+This container runs an ActiveMQ broker for managing the MQTT messages. Topics are generated automatically from the incoming messages. The site and transmitter name can be configured on the Raspberry Pi which will change the message topic accordingly.
 
-### Configuration
-The broker does not require configuration.
+The UI uses the default ActiveMQ credentials (user: 'admin'; password: 'admin') instead of the provided default credentials.
 
-
-
+See [here](https://github.com/mattdear/temperature_transmitter/wiki/Communications#broker---activemq) for more information.
 
 ### Connecting to the Broker
-Should you wish to manually send messages to the broker it can be accessed in two ways.
-
-
-
-#### 1. From inside Docker compose
-The Docker Compose script currently forwards
-
-
-#### 2. From outside Docker compose
-The MQTT broker is direct messages towards the broker
-
-Messages to these paths
+Within the provided deployment script, the broker can receive messages on `http:\\broker:1883`. Alternatively it can be connected to externally through `[hosted_location]:1883`.
 
 ## MQTT Client
 *Port: 1880*
 ### Description
 This Node-RED instance reads all messages sent to the broker from the wildcard path `Arqiva/#`. The contents of these messages are then parsed and forwarded into InfluxDB. The site name and transmitter code are extracted from the path that each message was received from.
 
-which will be read and stored into an InfluxDB database.
-
 If latitude and longitude values are contained in the message, a geohash string is calculated and included before sending the data to the database. This geohash is used by Grafana to display the location of the readings on a map.
+
+See [here](https://github.com/mattdear/temperature_transmitter/wiki/Communications#client---node-red) for more information.
 
 ## Database
 *Port: 5000*
 ### Description
+The Database container contains the InfluxDB instance that is the primary datastore for the system. It receives data as formatted JSON from the MQTT Client.
+
+See [here](https://github.com/mattdear/temperature_transmitter/wiki/Communications#database---influxdb) for more information.
 
 ## Dashboard
 *Port: 3000*
 ### Description
-A container running a Grafana instance.
-Grafana is a dashboard provider which is used display the collected data in a user-friendly site.
+A container running a Grafana instance. Grafana is a dashboard provider which is used display the collected data in a user-friendly site.
+
+For further detail on the provided Grafana instance, see [here](https://github.com/mattdear/temperature_transmitter/wiki/Front-End#grafana)
 
 ---
 
 # Testing
-* Test Plan
+A test plan was created to validate the operation of the system. This can be found [here](https://github.com/mattdear/temperature_transmitter/tree/dev/Test%20Plan). It is recommended to complete the test plan following set-up to confirm the system is correctly functioning.
 
 ---
 
@@ -206,7 +195,7 @@ Flow Rate Sensor|-
 
 ## Security
 Securing the system depends on the environment in which it is deployed. Currently, each container is secured behind credentials. For these containers to be deployed behind HTTPS, a reverse proxy server such as Apache or NGINX must be used.
-The Node-RED instances and ActiveMQ can also be configured to use TLS encryption for securing the MQTT messages.
+The Node-RED instances and ActiveMQ can also be configured to use TLS encryption for securing the MQTT messages. Secure MQTT messages instead use port 8883.
 
 ## Other Improvements
 Additional areas for improvement are:
