@@ -45,7 +45,7 @@ Default Bucket|`TransmitterPower`|-
 
 4. Give your dashboard a Name (associated with the site) and select the InfluxDB Data Source (configured above), then select 'Import'.
 
-![Upload JSON button](https://github.com/mattdear/temperature_transmitter/wiki/images/front_end/dashboards/figure4.png)
+![Upload fields](https://github.com/mattdear/temperature_transmitter/wiki/images/front_end/dashboards/figure4.png)
 
 5. Repeat these steps for each dashboard.
 
