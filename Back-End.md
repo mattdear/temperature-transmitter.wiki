@@ -109,7 +109,7 @@ _The remote site user interface_
 The is a preview of the user interface that is created by the remote site flow. The raw data of each thermistor is displayed and the calculated power is shown in the top left box. On the right side are the configuration panels for updating the site and transmitter ids, the thermistor coefficents, and placeholder input data. This information is periodically transmitted through MQTT messages as long as the flow is running, however the 'Send Immediate Reading' button can be used to trigger a manual update.
 
 # Dummy Data Flow
-This is the Node-RED flow used to send dummy data to the MQTT broker to populate the database for testing and development purposes.
+This is the Node-RED flow used to send dummy data to the MQTT broker to populate the database for testing and development purposes. The dummy data content can be modified in the `For Each Site` and `Create JSON` nodes. Optionally, the entire container can also be independently shut-down if the dummy data is not desired for deployment.
 
 ![The dummy data Node-RED flow](/mattdear/temperature_transmitter/wiki/images/back_end/dummy_data_flow/figure1.png)
 
