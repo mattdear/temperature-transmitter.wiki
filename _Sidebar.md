@@ -1,7 +1,5 @@
 [Home](https://github.com/mattdear/temperature_transmitter/wiki)
 
-[Planning](https://github.com/mattdear/temperature_transmitter/wiki/Planning)
-
 [Team Structure](https://github.com/mattdear/temperature_transmitter/wiki/Team-Structure-Diagram)
 
 [System Requirements](https://github.com/mattdear/temperature_transmitter/wiki/System-Requirements)
