@@ -51,10 +51,9 @@ The *Parse JSON* node extracts information from each JSON object and the path it
     }
 ]
 ```
-The first object contains the data that will be interpreted as **fields** in InfluxDB. This includes the values read from the on-site sensors for the given transmitter. The second object contains **tags**: Metadata about which site and transmitter sent the readings.
-
-Finally, the *InfluxDB* node sends the JSON array to InfluxDB where the data is saved in a bucket called "TransmitterReadings".
+The first object contains the data that will be interpreted as **fields** in InfluxDB. This includes the values read from the on-site sensors for the given transmitter. The second object contains **tags**: Metadata about which site and transmitter sent the readings. Finally, the *InfluxDB* node sends the JSON array to InfluxDB.
 
 # Database - InfluxDB
+An InfluxDB time-series database stores the transmitted sensor readings and meta-data. If no timestamp data is included in the incoming JSON, then the data is saved under the current system time when the message is received.
 
-An InfluxDB time-series database stores the transmitted sensor readings and meta-data. If no timestamp data is included in the JSON, then the data is saved under the current system time when the message is received.
+All measurement data is stored in a bucket called `TransmitterPower`. Through the InfluxDB user interface, queries can be created for viewing the data in the database. This can be achieved through the query builder which allows filtering by fields and tags. For more information on buckets, fields, tags, and working with InfluxDB, see the [InfluxDB documentation](https://docs.influxdata.com/influxdb/v2.0/).
